@@ -1,0 +1,34 @@
+# MATLAB temporary files
+*.asv
+*.m~ 
+*.mlx~
+*.fig~
+*.mat
+*.mex*
+*.mdl
+*.slx
+*.mdl~
+
+# MATLAB autosave files
+*.autosave
+
+# MATLAB backup files
+*~
+
+# Results folder (generated data)
+# results/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code settings
+.vscode/
+
+# Other temporary files
+*.log
+*.tmp
+
+# Optional: large sample images (if you prefer not to track)
+data/**/ *.png
+data/**/ *.jpg
