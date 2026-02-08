@@ -1,17 +1,26 @@
-function plotComparisons(T)
+function plotComparisons(allResults)
+% Generate comparison plots
 
-figure;
-boxplot([T.PNG_CR T.TIFF_CR T.JP2_CR], ...
-    'Labels',{'PNG','TIFF','JP2'});
-ylabel('Compression Ratio');
-title('Compression Ratio Distribution');
+domains = unique(allResults.Domain);
+algorithms = {'PNG_CR','TIFF_CR','JP2_CR'};
 
-figure;
-bar(mean([T.PNG_CR T.TIFF_CR T.JP2_CR]));
-set(gca,'XTickLabel',{'PNG','TIFF','JP2'});
-ylabel('Mean Compression Ratio');
+figure('Name','Compression Ratio by Domain','NumberTitle','off');
 
-figure;
-pareto(mean([T.PNG_CR T.TIFF_CR T.JP2_CR]), ...
-    {'PNG','TIFF','JP2'});
-title('Pareto: Compression Effectiveness');
+for d = 1:length(domains)
+    subplot(2,2,d);
+    domain = domains{d};
+    idx = strcmp(allResults.Domain,domain);
+
+    % Extract data dynamically
+    data = [];
+    for a = 1:length(algorithms)
+        varName = algorithms{a};
+        data(:,a) = allResults{idx,varName};
+    end
+
+    boxplot(data, 'Labels', {'PNG','TIFF','JP2'});
+    title(domain);
+    ylabel('Compression Ratio');
+end
+sgtitle('Compression Ratio Across Domains');
+end

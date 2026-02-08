@@ -1,7 +1,12 @@
 function stats = imageStatistics(I)
+% Compute basic image statistics
 
-stats.entropy = entropy(I);
-
-% Spatial autocorrelation (neighbor correlation)
 I = double(I);
-stats.autocorr = corr2(I(:,1:end-1),I(:,2:end));
+
+% Entropy
+stats.entropy = entropy(uint8(I));
+
+% Spatial autocorrelation (simplified)
+Ishift = circshift(I,[0 1]);
+stats.autocorr = corr2(I,Ishift);
+end

@@ -1,21 +1,18 @@
 function cfg = config()
+% CONFIG - Project configuration parameters
 
-% Enhancement toggles
-cfg.doHistEq     = true;
-cfg.doCLAHE      = true;
-cfg.doGaussian   = true;
-cfg.doMedian     = true;
-cfg.doLaplacian  = true;
-
-% Parameters
-cfg.gaussianSigma = [0.5 1.0 2.0];
-cfg.medianSizes   = [3 5];
+cfg.dataPath = fullfile(pwd,'data');
+cfg.resultsPath = fullfile(pwd,'results');
 
 % Domains
 cfg.domains = {'medical','satellite','scientific','natural'};
 
-% Paths
-cfg.dataPath    = 'data';
-cfg.resultsPath = 'results';
-
+% Enhancement toggles
+cfg.doHistEq = true;
+cfg.doCLAHE = true;
+cfg.doGaussian = true;
+cfg.gaussianSigma = [0.5 1 2];
+cfg.doMedian = true;
+cfg.medianSizes = [3 5];
+cfg.doLaplacian = true;
 end

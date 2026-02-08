@@ -1,26 +1,30 @@
 function comp = compressImage(I)
+% Benchmark lossless compression algorithms
+I = uint8(I);
 
-tmp = tempname;
+comp = struct();
 
 % PNG
 tic;
-imwrite(I,[tmp '.png'],'png');
-comp.pngTime = toc;
-info = dir([tmp '.png']);
-comp.pngCR = numel(I) / info.bytes;
+imwrite(I,'temp.png','png');
+comp.PNG_Time = toc;
+info = imfinfo('temp.png');
+comp.PNG_CR = numel(I)*8 / info.FileSize; % Compression ratio
+delete('temp.png');
 
-% TIFF (LZW)
+% TIFF LZW
 tic;
-imwrite(I,[tmp '.tif'],'tif','Compression','lzw');
-comp.tiffTime = toc;
-info = dir([tmp '.tif']);
-comp.tiffCR = numel(I) / info.bytes;
+imwrite(I,'temp.tif','tif','Compression','lzw');
+comp.TIFF_Time = toc;
+info = imfinfo('temp.tif');
+comp.TIFF_CR = numel(I)*8 / info.FileSize;
+delete('temp.tif');
 
-% JPEG2000 (lossless)
+% JPEG2000 lossless
 tic;
-imwrite(I,[tmp '.jp2'],'jp2','Mode','lossless');
-comp.jp2Time = toc;
-info = dir([tmp '.jp2']);
-comp.jp2CR = numel(I) / info.bytes;
-
-delete([tmp '.*'])
+imwrite(I,'temp.jp2','jp2','CompressionRatio',1,'Mode','lossless');
+comp.JP2_Time = toc;
+info = imfinfo('temp.jp2');
+comp.JP2_CR = numel(I)*8 / info.FileSize;
+delete('temp.jp2');
+end
