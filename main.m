@@ -63,6 +63,12 @@ for d = 1:length(cfg.domains)
     end
 end
 
+% Ensure results folder exists
+if ~exist(cfg.resultsPath, 'dir')
+    mkdir(cfg.resultsPath);
+end
+
+% Now save results
 save(fullfile(cfg.resultsPath,'allResults.mat'),'allResults');
 
 disp(allResults(1:min(5,height(allResults)),:))
